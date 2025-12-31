@@ -1,0 +1,2305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Dynamic title (change via JS based on language) -->
+  <title id="page-title">My Year</title>
+  
+  <!-- SEO meta tags -->
+  <meta name="description" content="Reflect on 2025 and set your vision for 2026. Take a guided 6-question journey to write your wish and share it.">
+  <meta name="keywords" content="2026,umwaka mushya, amafaranga,gutsinda ,kwiyitaho, kera, nge , kwishima, reflection, new year, goal setting, wish, self-assessment, bible verse, personal growth">
+  <meta name="author" content="Hirwa Amani Topray">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph / Social sharing -->
+  <meta property="og:title" content="My Year - Reflection 2025 → Vision 2026">
+  <meta property="og:description" content="Reflect on 2025 and set your vision for 2026. Guided 6-question journey with sharing options.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://run-myyear.netlify.app/">
+  <meta property="og:image" content="logo.png">
+  
+  <!-- Twitter card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="My Year - Reflection 2025 → Vision 2026">
+  <meta name="twitter:description" content="Reflect on 2025 and set your vision for 2026. Guided 6-question journey with sharing options.">
+  <meta name="twitter:image" content="logo.png">
+
+  <!-- Fonts & icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flag-icons/css/flag-icons.min.css">
+
+  <!-- Favicon / Logo -->
+  <link rel="icon" href="logo.png" type="image/png">
+
+  <!-- Optional: Structured data for SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "My Year",
+    "url": "https://run-myyear.netlify.app",
+    "description": "Reflect on 2025 and set your vision for 2026. Guided 6-question journey with sharing options.",
+    "inLanguage": ["en","rw","fr"]
+  }
+  </script>
+
+
+    <style>
+    :root {
+        --black: #000000;
+        --white: #ffffff;
+        --gray-light: #1a1a1a;
+        --gray-medium: #333333;
+        --gray-dark: #cccccc;
+        --primary-font: 'Inter', sans-serif;
+        --secondary-font: 'Roboto', sans-serif;
+        --transition: all 0.3s ease;
+    }
+    
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    
+    html {
+        font-size: 16px;
+    }
+    
+    body {
+        font-family: var(--primary-font);
+        color: var(--white);
+        background-color: var(--black);
+        line-height: 1.6;
+        min-height: 100vh;
+        padding: 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        overflow-x: hidden;
+        -webkit-text-size-adjust: 100%;
+        -webkit-font-smoothing: antialiased;
+    }
+    
+    .container {
+        max-width: 800px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 15px;
+    }
+    
+    /* Countdown Timer */
+    .countdown-container {
+        text-align: center;
+        margin-bottom: 20px;
+        padding: 12px;
+        background: var(--gray-light);
+        border-radius: 10px;
+        border: 2px solid var(--white);
+    }
+    
+    .countdown-title {
+        font-size: 1rem;
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: var(--white);
+    }
+    
+    .countdown-timer {
+        font-size: 1.8rem;
+        font-weight: 700;
+        font-family: monospace;
+        letter-spacing: 1px;
+        color: var(--white);
+        word-break: break-word;
+    }
+    
+    .already-2026 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: var(--white);
+        text-align: center;
+        padding: 15px;
+        animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+        0% { opacity: 0.7; }
+        50% { opacity: 1; }
+        100% { opacity: 0.7; }
+    }
+    
+    /* Header */
+    .header {
+        text-align: center;
+        margin-bottom: 20px;
+        border-bottom: 2px solid var(--white);
+        padding-bottom: 15px;
+    }
+    
+    .title {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin-bottom: 8px;
+        letter-spacing: -0.5px;
+        color: var(--white);
+        line-height: 1.2;
+    }
+    
+    .subtitle {
+        font-size: 1rem;
+        font-weight: 400;
+        color: var(--gray-dark);
+        margin-bottom: 15px;
+    }
+    
+    /* Language Toggle */
+    .language-toggle {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-bottom: 20px;
+        gap: 8px;
+    }
+    
+    .language-btn {
+        padding: 8px 15px;
+        background: transparent;
+        border: 2px solid var(--white);
+        font-family: var(--primary-font);
+        font-weight: 500;
+        cursor: pointer;
+        transition: var(--transition);
+        color: var(--white);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        border-radius: 5px;
+        font-size: 0.9rem;
+        flex: 1;
+        min-width: 120px;
+        justify-content: center;
+    }
+    
+    .language-btn.active {
+        background: var(--white);
+        color: var(--black);
+    }
+    
+    .language-btn:hover:not(.active) {
+        background: var(--gray-medium);
+    }
+    
+    .flag-icon {
+        font-size: 1rem;
+    }
+    
+    /* Wizard Container */
+    .wizard-container {
+        background: var(--black);
+        border: 2px solid var(--white);
+        border-radius: 8px;
+        overflow: hidden;
+        margin-bottom: 20px;
+    }
+    
+    /* Progress Bar */
+    .progress-bar {
+        height: 4px;
+        background: var(--gray-medium);
+        position: relative;
+    }
+    
+    .progress-fill {
+        height: 100%;
+        background: var(--white);
+        width: 0%;
+        transition: width 0.5s ease;
+    }
+    
+    .step-indicator {
+        display: flex;
+        justify-content: space-between;
+        padding: 15px 10px 5px;
+        font-size: 0.75rem;
+        font-weight: 500;
+        flex-wrap: wrap;
+    }
+    
+    .step {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        color: var(--gray-dark);
+        margin: 5px;
+        flex: 1;
+        min-width: 50px;
+    }
+    
+    .step.active {
+        color: var(--white);
+    }
+    
+    .step-number {
+        width: 25px;
+        height: 25px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--gray-medium);
+        margin-bottom: 3px;
+        font-weight: 600;
+        color: var(--white);
+        font-size: 0.8rem;
+    }
+    
+    .step.active .step-number {
+        background: var(--white);
+        color: var(--black);
+    }
+    
+    /* Step Content */
+    .step-content {
+        padding: 20px;
+        display: none;
+        min-height: 300px;
+    }
+    
+    .step-content.active {
+        display: block;
+        animation: fadeIn 0.5s ease;
+    }
+    
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .question-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        margin-bottom: 20px;
+        line-height: 1.3;
+        color: var(--white);
+    }
+    
+    .options-container {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+    
+    .option-btn {
+        padding: 15px;
+        border: 2px solid var(--white);
+        background: transparent;
+        text-align: left;
+        font-family: var(--primary-font);
+        font-size: 1rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: var(--transition);
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
+        color: var(--white);
+        width: 100%;
+    }
+    
+    .option-btn:hover {
+        background: var(--gray-medium);
+    }
+    
+    .option-btn.selected {
+        background: var(--white);
+        color: var(--black);
+    }
+    
+    .option-emoji {
+        margin-right: 10px;
+        font-size: 1.2rem;
+        min-width: 30px;
+    }
+    
+    /* Navigation Buttons */
+    .navigation-buttons {
+        display: flex;
+        justify-content: space-between;
+        padding: 15px;
+        border-top: 1px solid var(--gray-medium);
+        gap: 10px;
+    }
+    
+    .btn {
+        padding: 12px 20px;
+        font-family: var(--primary-font);
+        font-weight: 600;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: var(--transition);
+        border: 2px solid var(--white);
+        background: transparent;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--white);
+        border-radius: 5px;
+        flex: 1;
+        justify-content: center;
+        min-height: 50px;
+    }
+    
+    .btn:hover:not(:disabled) {
+        background: var(--white);
+        color: var(--black);
+    }
+    
+    .btn:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+        border-color: var(--gray-medium);
+        color: var(--gray-dark);
+    }
+    
+    .btn-next {
+        margin-left: 0;
+    }
+    
+    /* Preview Step */
+    .preview-container {
+        padding: 15px 0;
+    }
+    
+    .preview-item {
+        margin-bottom: 20px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid var(--gray-medium);
+    }
+    
+    .preview-question {
+        font-weight: 600;
+        margin-bottom: 8px;
+        font-size: 1rem;
+        color: var(--white);
+    }
+    
+    .preview-answer {
+        color: var(--gray-dark);
+        padding-left: 10px;
+        font-size: 0.95rem;
+    }
+    
+    /* Wish Step */
+    .wish-input {
+        width: 100%;
+        height: 120px;
+        padding: 15px;
+        border: 2px solid var(--white);
+        font-family: var(--primary-font);
+        font-size: 1rem;
+        margin-bottom: 15px;
+        resize: vertical;
+        background: var(--black);
+        color: var(--white);
+        border-radius: 5px;
+        min-height: 120px;
+        max-height: 200px;
+    }
+    
+    .wish-input::placeholder {
+        color: var(--gray-dark);
+    }
+    
+    /* Results Step */
+    .result-container {
+        text-align: center;
+        padding: 15px 0;
+    }
+    
+    .result-type {
+        font-size: 1.6rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+        color: var(--white);
+        line-height: 1.2;
+    }
+    
+    .result-message {
+        font-size: 1.1rem;
+        margin-bottom: 15px;
+        line-height: 1.5;
+        color: var(--white);
+        text-align: left;
+    }
+    
+    .result-advice {
+        background: var(--gray-light);
+        padding: 15px;
+        border-radius: 8px;
+        margin: 20px 0;
+        text-align: left;
+        color: var(--white);
+        border: 1px solid var(--gray-medium);
+        font-size: 0.95rem;
+    }
+    
+    .bible-verse {
+        font-style: italic;
+        margin: 20px 0;
+        padding: 15px;
+        border-top: 1px solid var(--gray-medium);
+        border-bottom: 1px solid var(--gray-medium);
+        color: var(--white);
+        font-size: 0.95rem;
+    }
+    
+    .verse-reference {
+        display: block;
+        text-align: right;
+        margin-top: 8px;
+        font-weight: 500;
+        color: var(--gray-dark);
+        font-size: 0.85rem;
+    }
+    
+    /* Share Step */
+    .share-container {
+        text-align: center;
+        padding: 15px 0;
+    }
+    
+    .share-options {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        margin: 20px 0;
+    }
+    
+    .share-btn {
+        padding: 15px 20px;
+        border: 2px solid var(--white);
+        background: transparent;
+        font-family: var(--primary-font);
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--white);
+        border-radius: 5px;
+        width: 100%;
+        max-width: 280px;
+        justify-content: center;
+    }
+    
+    .share-btn:hover {
+        background: var(--white);
+        color: var(--black);
+    }
+    
+    /* Footer */
+    .footer {
+        width: 100%;
+        text-align: center;
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 1px solid var(--gray-medium);
+    }
+    
+    .developer-info {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 15px;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+    
+    .developer-img {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid var(--white);
+    }
+    
+    .developer-links {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        margin: 12px 0;
+    }
+    
+    .social-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--white);
+        color: var(--white);
+        text-decoration: none;
+        transition: var(--transition);
+        font-size: 1rem;
+    }
+    
+    .social-icon:hover {
+        background: var(--white);
+        color: var(--black);
+    }
+    
+    .disclaimer {
+        font-size: 0.85rem;
+        color: var(--gray-dark);
+        margin-top: 15px;
+        padding: 12px;
+        background: var(--gray-light);
+        border-radius: 4px;
+        border: 1px solid var(--gray-medium);
+        text-align: left;
+    }
+    
+    .developed-by {
+        font-weight: 500;
+        margin-bottom: 5px;
+        color: var(--white);
+        font-size: 1rem;
+    }
+    
+    /* Language Placeholder Notice */
+    .translation-notice {
+        text-align: center;
+        padding: 8px;
+        background: var(--gray-light);
+        border-radius: 5px;
+        margin: 8px 0;
+        font-size: 0.85rem;
+        color: var(--gray-dark);
+        border: 1px dashed var(--gray-medium);
+    }
+    
+    /* Floating Share Button */
+    .floating-share-btn {
+        position: fixed;
+        bottom: 15px;
+        right: 15px;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: var(--white);
+        color: var(--black);
+        border: 2px solid var(--white);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.3rem;
+        cursor: pointer;
+        z-index: 1000;
+        box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
+        transition: var(--transition);
+    }
+    
+    .floating-share-btn:hover {
+        transform: scale(1.1);
+        box-shadow: 0 6px 20px rgba(255, 255, 255, 0.3);
+    }
+    
+    /* Share Modal */
+    .share-modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.95);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 2000;
+        animation: fadeIn 0.3s ease;
+        padding: 15px;
+    }
+    
+    .share-modal.active {
+        display: flex;
+    }
+    
+    .modal-content {
+        background: var(--black);
+        border: 2px solid var(--white);
+        border-radius: 10px;
+        padding: 20px;
+        max-width: 500px;
+        width: 100%;
+        max-height: 85vh;
+        overflow-y: auto;
+        position: relative;
+    }
+    
+    .close-modal {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: transparent;
+        border: none;
+        color: var(--white);
+        font-size: 1.5rem;
+        cursor: pointer;
+        width: 30px;
+        height: 30px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        z-index: 10;
+    }
+    
+    .modal-title {
+        font-size: 1.5rem;
+        margin-bottom: 15px;
+        text-align: center;
+        color: var(--white);
+        padding-right: 30px;
+    }
+    
+    .share-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .share-message-box {
+        background: var(--gray-light);
+        padding: 12px;
+        border-radius: 8px;
+        border: 1px solid var(--gray-medium);
+    }
+    
+    .share-message-text {
+        color: var(--white);
+        font-size: 0.95rem;
+        line-height: 1.5;
+        margin-bottom: 10px;
+        word-break: break-word;
+    }
+    
+    .message-actions {
+        display: flex;
+        gap: 10px;
+        justify-content: flex-end;
+    }
+    
+    .message-btn {
+        padding: 8px 12px;
+        border: 1px solid var(--white);
+        background: transparent;
+        color: var(--white);
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 0.85rem;
+        transition: var(--transition);
+    }
+    
+    .share-link-box {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .share-link-input {
+        flex: 1;
+        padding: 12px;
+        border: 2px solid var(--white);
+        background: transparent;
+        color: var(--white);
+        border-radius: 5px;
+        font-family: var(--primary-font);
+        font-size: 0.9rem;
+        width: 100%;
+    }
+    
+    .share-copy-btn {
+        padding: 12px 20px;
+        border: 2px solid var(--white);
+        background: transparent;
+        color: var(--white);
+        cursor: pointer;
+        border-radius: 5px;
+        font-weight: 600;
+        transition: var(--transition);
+        white-space: nowrap;
+        font-size: 1rem;
+    }
+    
+    .share-copy-btn.copied {
+        background: #4CAF50;
+        border-color: #4CAF50;
+        color: var(--white);
+    }
+    
+    .share-platforms {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin: 15px 0;
+    }
+    
+    .platform-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        background: transparent;
+        border: 2px solid var(--white);
+        border-radius: 8px;
+        padding: 12px 8px;
+        cursor: pointer;
+        transition: var(--transition);
+        color: var(--white);
+        min-height: 80px;
+    }
+    
+    .platform-icon {
+        font-size: 1.5rem;
+        margin-bottom: 5px;
+    }
+    
+    .platform-name {
+        font-size: 0.75rem;
+        font-weight: 500;
+        text-align: center;
+    }
+    
+    /* Responsive Breakpoints */
+    @media (min-width: 400px) {
+        .container {
+            padding: 20px;
+        }
+        
+        .title {
+            font-size: 2rem;
+        }
+        
+        .question-title {
+            font-size: 1.5rem;
+        }
+        
+        .language-btn {
+            flex: 0 1 auto;
+        }
+    }
+    
+    @media (min-width: 600px) {
+        body {
+            padding: 15px;
+            justify-content: center;
+        }
+        
+        .container {
+            padding: 20px;
+        }
+        
+        .title {
+            font-size: 2.2rem;
+        }
+        
+        .countdown-timer {
+            font-size: 2rem;
+        }
+        
+        .question-title {
+            font-size: 1.7rem;
+        }
+        
+        .options-container {
+            grid-template-columns: 1fr 1fr;
+        }
+        
+        .share-options {
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .share-btn {
+            width: auto;
+            min-width: 200px;
+        }
+        
+        .share-platforms {
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+        
+        .platform-btn {
+            padding: 15px;
+            min-height: 90px;
+        }
+        
+        .share-link-box {
+            flex-direction: row;
+        }
+    }
+    
+    @media (min-width: 768px) {
+        .title {
+            font-size: 2.5rem;
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+        }
+        
+        .countdown-timer {
+            font-size: 2.5rem;
+        }
+        
+        .question-title {
+            font-size: 1.8rem;
+        }
+        
+        .step-indicator {
+            font-size: 0.9rem;
+            padding: 20px 30px 10px;
+        }
+        
+        .step-number {
+            width: 30px;
+            height: 30px;
+            font-size: 1rem;
+        }
+        
+        .step-content {
+            padding: 30px;
+            min-height: 350px;
+        }
+        
+        .share-platforms {
+            grid-template-columns: repeat(6, 1fr);
+        }
+        
+        .floating-share-btn {
+            width: 60px;
+            height: 60px;
+            font-size: 1.5rem;
+            bottom: 20px;
+            right: 20px;
+        }
+    }
+    
+    @media (min-width: 992px) {
+        .container {
+            padding: 30px;
+        }
+        
+        .share-platforms {
+            grid-template-columns: repeat(3, 1fr);
+        }
+        
+        .platform-btn {
+            min-width: 100px;
+        }
+    }
+    
+    /* Touch-friendly improvements */
+    @media (hover: none) and (pointer: coarse) {
+        .option-btn, 
+        .btn, 
+        .share-btn,
+        .message-btn,
+        .share-copy-btn,
+        .platform-btn {
+            min-height: 50px;
+        }
+        
+        .option-btn {
+            padding: 16px;
+        }
+        
+        .btn {
+            padding: 14px 20px;
+        }
+        
+        /* Increase touch target sizes */
+        .social-icon,
+        .step-number {
+            min-width: 44px;
+            min-height: 44px;
+        }
+        
+        .language-btn {
+            min-height: 44px;
+        }
+        
+        .share-message-text {
+            font-size: 1rem;
+        }
+    }
+    
+    /* Prevent text overflow */
+    .question-title,
+    .option-btn span:not(.option-emoji),
+    .share-message-text,
+    .preview-question,
+    .preview-answer {
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+        hyphens: auto;
+    }
+    
+    /* Safe area for notches */
+    @supports (padding: max(0px)) {
+        body {
+            padding-left: max(10px, env(safe-area-inset-left));
+            padding-right: max(10px, env(safe-area-inset-right));
+            padding-top: max(10px, env(safe-area-inset-top));
+            padding-bottom: max(10px, env(safe-area-inset-bottom));
+        }
+        
+        .floating-share-btn {
+            bottom: max(15px, env(safe-area-inset-bottom));
+            right: max(15px, env(safe-area-inset-right));
+        }
+    }
+    
+    /* Optimize for very small screens */
+    @media (max-width: 360px) {
+        html {
+            font-size: 14px;
+        }
+        
+        .container {
+            padding: 10px;
+        }
+        
+        .step-indicator {
+            font-size: 0.7rem;
+        }
+        
+        .step-number {
+            width: 22px;
+            height: 22px;
+        }
+        
+        .question-title {
+            font-size: 1.3rem;
+        }
+        
+        .option-btn {
+            font-size: 0.95rem;
+            padding: 14px 12px;
+        }
+        
+        .platform-btn {
+            padding: 8px 5px;
+            min-height: 70px;
+        }
+        
+        .platform-name {
+            font-size: 0.7rem;
+        }
+    }
+    
+    /* Landscape orientation */
+    @media (max-height: 500px) and (orientation: landscape) {
+        body {
+            justify-content: flex-start;
+            padding: 10px;
+        }
+        
+        .container {
+            padding: 10px;
+        }
+        
+        .step-content {
+            min-height: 250px;
+            padding: 15px;
+        }
+        
+        .wish-input {
+            height: 100px;
+            min-height: 100px;
+        }
+        
+        .footer {
+            margin-top: 20px;
+            padding-top: 15px;
+        }
+    }
+</style>
+</head>
+<body>
+    <div class="container">
+        <!-- Countdown Timer -->
+      <div class="countdown-container" id="countdownContainer">
+    <div class="countdown-title" data-translate="countdownTitle">Time remaining until 2026</div>
+    <div class="countdown-timer" id="countdownTimer">00:00:00:00</div>
+    <div class="already-2026" id="already2026" style="display: none;" data-translate="already2026">🎉 Already in 2026! 🎉</div>
+</div>
+        <!-- Header -->
+        <div class="header">
+            <h1 class="title">My Year</h1>
+            <p class="subtitle">Reflection 2025 → Vision 2026</p>
+           
+            <!-- Language Toggle -->
+            <div class="language-toggle">
+                <button class="language-btn active" id="lang-en">
+                    <span class="flag-icon fi fi-us"></span>
+                    English
+                </button>
+                <button class="language-btn" id="lang-rw">
+                    <span class="flag-icon fi fi-rw"></span>
+                    Kinyarwanda
+                </button>
+                <button class="language-btn" id="lang-fr">
+                    <span class="flag-icon fi fi-fr"></span>
+                    Français
+                </button>
+            </div>
+        </div>
+        
+        <!-- Wizard Container -->
+        <div class="wizard-container">
+            <!-- Progress Bar -->
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            
+            <!-- Step Indicator -->
+            <div class="step-indicator">
+                <div class="step active" data-step="1">
+                    <div class="step-number">1</div>
+                    <span data-translate="step1">Reflect</span>
+                </div>
+                <div class="step" data-step="2">
+                    <div class="step-number">2</div>
+                    <span data-translate="step2">Questions</span>
+                </div>
+                <div class="step" data-step="3">
+                    <div class="step-number">3</div>
+                    <span data-translate="step3">Preview</span>
+                </div>
+                <div class="step" data-step="4">
+                    <div class="step-number">4</div>
+                    <span data-translate="step4">Wish</span>
+                </div>
+                <div class="step" data-step="5">
+                    <div class="step-number">5</div>
+                    <span data-translate="step5">Result</span>
+                </div>
+                <div class="step" data-step="6">
+                    <div class="step-number">6</div>
+                    <span data-translate="step6">Share</span>
+                </div>
+            </div>
+            
+            <!-- Step 1: Welcome -->
+            <div class="step-content active" id="step1">
+                <h2 class="question-title" data-translate="welcomeTitle">Welcome to your 2025 reflection journey</h2>
+                <p style="margin-bottom: 20px;" data-translate="welcomeText1">This experience will guide you through 6 meaningful questions to help you reflect on 2025 and set your direction for 2026.</p>
+                <p style="margin-bottom: 30px;" data-translate="welcomeText2">Take a moment to breathe and prepare your mind for reflection. There are no right or wrong answers—just your honest self-assessment.</p>
+                <div style="text-align: center; margin-top: 40px;">
+                    <div style="font-size: 3rem; margin-bottom: 20px;">✨</div>
+                    <p data-translate="readyText"><strong>Ready to begin?</strong></p>
+                </div>
+            </div>
+            
+            <!-- Step 2: Question 1 -->
+            <div class="step-content" id="step2">
+                <h2 class="question-title" data-translate="q1">How would you honestly describe your 2025?</h2>
+                <div class="options-container">
+                    <button class="option-btn" data-value="1">
+                        <span class="option-emoji">😔</span>
+                        <span data-translate="q1o1">Difficult but I survived</span>
+                    </button>
+                    <button class="option-btn" data-value="2">
+                        <span class="option-emoji">😐</span>
+                        <span data-translate="q1o2">Normal, nothing special</span>
+                    </button>
+                    <button class="option-btn" data-value="3">
+                        <span class="option-emoji">😊</span>
+                        <span data-translate="q1o3">Good but could be better</span>
+                    </button>
+                    <button class="option-btn" data-value="4">
+                        <span class="option-emoji">🔥</span>
+                        <span data-translate="q1o4">Life-changing</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Step 3: Question 2 -->
+            <div class="step-content" id="step3">
+                <h2 class="question-title" data-translate="q2">When you plan something, what usually happens?</h2>
+                <div class="options-container">
+                    <button class="option-btn" data-value="1">
+                        <span class="option-emoji">⏰</span>
+                        <span data-translate="q2o1">I delay a lot</span>
+                    </button>
+                    <button class="option-btn" data-value="2">
+                        <span class="option-emoji">🚶</span>
+                        <span data-translate="q2o2">I start but stop</span>
+                    </button>
+                    <button class="option-btn" data-value="3">
+                        <span class="option-emoji">💪</span>
+                        <span data-translate="q2o3">I try my best</span>
+                    </button>
+                    <button class="option-btn" data-value="4">
+                        <span class="option-emoji">🏃</span>
+                        <span data-translate="q2o4">I stay consistent</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Step 4: Question 3 -->
+            <div class="step-content" id="step4">
+                <h2 class="question-title" data-translate="q3">What distracted you most in 2025?</h2>
+                <div class="options-container">
+                    <button class="option-btn" data-value="1">
+                        <span class="option-emoji">📱</span>
+                        <span data-translate="q3o1">Phone / social media</span>
+                    </button>
+                    <button class="option-btn" data-value="2">
+                        <span class="option-emoji">😞</span>
+                        <span data-translate="q3o2">Lack of motivation</span>
+                    </button>
+                    <button class="option-btn" data-value="3">
+                        <span class="option-emoji">😨</span>
+                        <span data-translate="q3o3">Fear or doubt</span>
+                    </button>
+                    <button class="option-btn" data-value="4">
+                        <span class="option-emoji">🎯</span>
+                        <span data-translate="q3o4">Nothing — I was focused</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Step 5: Question 4 -->
+            <div class="step-content" id="step5">
+                <h2 class="question-title" data-translate="q4">How strong was your connection with God in 2025?</h2>
+                <div class="options-container">
+                    <button class="option-btn" data-value="1">
+                        <span class="option-emoji">🌱</span>
+                        <span data-translate="q4o1">Weak</span>
+                    </button>
+                    <button class="option-btn" data-value="2">
+                        <span class="option-emoji">🔄</span>
+                        <span data-translate="q4o2">Sometimes</span>
+                    </button>
+                    <button class="option-btn" data-value="3">
+                        <span class="option-emoji">📈</span>
+                        <span data-translate="q4o3">Growing</span>
+                    </button>
+                    <button class="option-btn" data-value="4">
+                        <span class="option-emoji">🌳</span>
+                        <span data-translate="q4o4">Strong</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Step 6: Question 5 -->
+            <div class="step-content" id="step6">
+                <h2 class="question-title" data-translate="q5">What do you want MOST in 2026?</h2>
+                <div class="options-container">
+                    <button class="option-btn" data-value="1">
+                        <span class="option-emoji">☮️</span>
+                        <span data-translate="q5o1">Peace</span>
+                    </button>
+                    <button class="option-btn" data-value="2">
+                        <span class="option-emoji">🏆</span>
+                        <span data-translate="q5o2">Success</span>
+                    </button>
+                    <button class="option-btn" data-value="3">
+                        <span class="option-emoji">🧭</span>
+                        <span data-translate="q5o3">Direction</span>
+                    </button>
+                    <button class="option-btn" data-value="4">
+                        <span class="option-emoji">🌿</span>
+                        <span data-translate="q5o4">Growth</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Step 7: Question 6 -->
+            <div class="step-content" id="step7">
+                <h2 class="question-title" data-translate="q6">Are you ready to change in 2026?</h2>
+                <div class="options-container">
+                    <button class="option-btn" data-value="4">
+                        <span class="option-emoji">✅</span>
+                        <span data-translate="q6o1">Yes, seriously</span>
+                    </button>
+                    <button class="option-btn" data-value="3">
+                        <span class="option-emoji">🤔</span>
+                        <span data-translate="q6o2">I want to try</span>
+                    </button>
+                    <button class="option-btn" data-value="2">
+                        <span class="option-emoji">❓</span>
+                        <span data-translate="q6o3">Not sure</span>
+                    </button>
+                    <button class="option-btn" data-value="1">
+                        <span class="option-emoji">🙅</span>
+                        <span data-translate="q6o4">No</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Step 8: Preview -->
+            <div class="step-content" id="step8">
+                <h2 class="question-title" data-translate="previewTitle">Your 2025 Reflection Preview</h2>
+                <p style="margin-bottom: 30px;" data-translate="previewText">Here's a summary of your answers. You can go back to make changes or continue to write your wish for 2026.</p>
+                
+                <div class="preview-container" id="previewContainer">
+                    <!-- Preview will be generated here -->
+                </div>
+            </div>
+            
+            <!-- Step 9: Wish -->
+            <div class="step-content" id="step9">
+                <h2 class="question-title" data-translate="wishTitle">Your Wish for 2026</h2>
+                <p style="margin-bottom: 20px;" data-translate="wishText">Write a personal wish or intention for 2026. This will be included in your final reflection.</p>
+                <textarea class="wish-input" id="wishInput" data-translate="wishPlaceholder" placeholder="In 2026, I want to..."></textarea>
+                <p style="font-size: 0.9rem; color: var(--gray-dark);" data-translate="wishNote">This is just for you—write from your heart.</p>
+            </div>
+            
+            <!-- Step 10: Result -->
+            <div class="step-content" id="step10">
+                <div class="result-container">
+                    <h2 class="question-title" data-translate="resultTitle">Your 2026 Reflection Result</h2>
+                    <div id="resultContent">
+                        <!-- Result will be generated here -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Step 11: Share -->
+            <div class="step-content" id="step11">
+                <div class="share-container">
+                    <h2 class="question-title" data-translate="shareTitle">Share Your Reflection</h2>
+                    <p style="margin-bottom: 20px;" data-translate="shareText">You can save your reflection or share it with others to inspire them.</p>
+                    
+                    <div class="share-options">
+                        <button class="share-btn" id="shareEmail">
+                            <i class="fas fa-envelope"></i>
+                            <span data-translate="shareEmail">Email to Myself</span>
+                        </button>
+                        <button class="share-btn" id="shareWhatsApp">
+                            <i class="fab fa-whatsapp"></i>
+                            <span data-translate="shareWhatsApp">WhatsApp</span>
+                        </button>
+                        <button class="share-btn" id="shareTwitter">
+                            <i class="fab fa-twitter"></i>
+                            <span data-translate="shareTwitter">Twitter</span>
+                        </button>
+                        <button class="share-btn" id="downloadPDF">
+                            <i class="fas fa-download"></i>
+                            <span data-translate="downloadPDF">Download PDF</span>
+                        </button>
+                    </div>
+                    
+                    <div class="bible-verse" data-translate="verse1">
+                        "Forget the former things; do not dwell on the past. See, I am doing a new thing! Now it springs up; do you not perceive it? I am making a way in the wilderness and streams in the wasteland."
+                        <span class="verse-reference">— Isaiah 43:18-19</span>
+                    </div>
+                    
+                    <div class="bible-verse" data-translate="verse2">
+                        "I will instruct you and teach you in the way you should go; I will counsel you with my loving eye on you."
+                        <span class="verse-reference">— Psalm 32:8</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Navigation Buttons -->
+            <div class="navigation-buttons">
+                <button class="btn" id="prevBtn" disabled>
+                    <i class="fas fa-arrow-left"></i>
+                    <span data-translate="previous">Previous</span>
+                </button>
+                <button class="btn btn-next" id="nextBtn">
+                    <span data-translate="next">Next</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <div class="developer-info">
+                <img src="met2u.png" alt="Developer" class="developer-img">
+                <div>
+                    <p class="developed-by" data-translate="developedBy">Developed by Hirwa Amani Topray</p>
+                    <p data-translate="developerTitle">Striving for changes</p>
+                </div>
+            </div>
+            
+            <div class="developer-links">
+                <a href="tel:+250-795-756-252" class="social-icon">
+                    <i class="fas fa-phone"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/topray-hirwa-46406838a/" class="social-icon">
+                    <i class="fab fa-linkedin"></i>
+                </a>
+                <a href="https://github.com/Holy1-2" class="social-icon">
+                    <i class="fab fa-github"></i>
+                </a>
+            </div>
+            
+            <div class="disclaimer">
+                <p data-translate="privacy"><strong>Privacy Notice:</strong> We do not collect any personal data. All your answers and reflections remain on your device and are not stored on any server.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Countdown timer to 2026
+        function updateCountdown() {
+            const now = new Date();
+            const target = new Date('January 1, 2026 00:00:00');
+            const diff = target - now;
+            
+            if (diff <= 0) {
+                document.getElementById('countdownTimer').style.display = 'none';
+                document.getElementById('already2026').style.display = 'block';
+                return;
+            }
+            
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            document.getElementById('countdownTimer').textContent = 
+                `${days.toString().padStart(2, '0')}:${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+        
+        // Update countdown every second
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+        
+        // Application state
+        const state = {
+            currentStep: 1,
+            totalSteps: 11,
+            answers: {},
+            wish: "",
+            resultType: "",
+            language: "en",
+            languages: {
+                en: {
+                    // Site content
+                    siteName: "My Year",
+                    subtitle: "Reflection 2025 → Vision 2026",
+                    stepNames: ["Reflect", "Questions", "Preview", "Wish", "Result", "Share"],
+                        countdownTitle: "Time remaining until 2026",
+                     already2026: "🎉 Already ",
+                    // Step 1
+                    welcomeTitle: "Welcome to your 2025 reflection journey",
+                    welcomeText1: "This experience will guide you through 6 meaningful questions to help you reflect on 2025 and set your direction for 2026.",
+                    welcomeText2: "Take a moment to breathe and prepare your mind for reflection. There are no right or wrong answers—just your honest self-assessment.",
+                    readyText: "Ready to begin?",
+                    titles:"My Year",
+                    // Questions
+                    q1: "How would you honestly describe your 2025?",
+                    q1o1: "Difficult but I survived",
+                    q1o2: "Normal, nothing special",
+                    q1o3: "Good but could be better",
+                    q1o4: "Life-changing",
+                    
+                    q2: "When you plan something, what usually happens?",
+                    q2o1: "I delay a lot",
+                    q2o2: "I start but stop",
+                    q2o3: "I try my best",
+                    q2o4: "I stay consistent",
+                    
+                    q3: "What distracted you most in 2025?",
+                    q3o1: "Phone / social media",
+                    q3o2: "Lack of motivation",
+                    q3o3: "Fear or doubt",
+                    q3o4: "Nothing — I was focused",
+                    
+                    q4: "How strong was your connection with God in 2025?",
+                    q4o1: "Weak",
+                    q4o2: "Sometimes",
+                    q4o3: "Growing",
+                    q4o4: "Strong",
+                    
+                    q5: "What do you want MOST in 2026?",
+                    q5o1: "Peace",
+                    q5o2: "Success",
+                    q5o3: "Direction",
+                    q5o4: "Growth",
+                    
+                    q6: "Are you ready to change in 2026?",
+                    q6o1: "Yes, seriously",
+                    q6o2: "I want to try",
+                    q6o3: "Not sure",
+                    q6o4: "No",
+                    
+                    // Step 8
+                    previewTitle: "Your 2025 Reflection Preview",
+                    previewText: "Here's a summary of your answers. You can go back to make changes or continue to write your wish for 2026.",
+                    
+                    // Step 9
+                    wishTitle: "Your Wish for 2026",
+                    wishText: "Write a personal wish or intention for 2026. This will be included in your final reflection.",
+                    wishPlaceholder: "In 2026, I want to...",
+                    wishNote: "This is just for you—write from your heart.",
+                    
+                    // Step 10
+                    resultTitle: "Your 2026 Reflection Result",
+                    
+                    // Step 11
+                    shareTitle: "Share Your Reflection",
+                    shareText: "You can save your reflection or share it with others to inspire them.",
+                    shareEmail: "Email to Myself",
+                    shareWhatsApp: "WhatsApp",
+                    shareTwitter: "Twitter",
+                    downloadPDF: "Download PDF",
+                    begin :"Begin Reflection" , 
+                    // Verses
+                    verse1: "Forget the former things; do not dwell on the past. See, I am doing a new thing! Now it springs up; do you not perceive it? I am making a way in the wilderness and streams in the wasteland.",
+                    verse2: "I will instruct you and teach you in the way you should go; I will counsel you with my loving eye on you.",
+                    
+                    // Footer
+                    developedBy: "Developed by Hirwa Amani Topray",
+                    developerTitle: "Striving for chnages ",
+                    privacy: "Privacy Notice: We do not collect any personal data. All your answers and reflections remain on your device and are not stored on any server.",
+                    
+                    // Navigation
+                    previous: "Previous",
+                    next: "Next",
+                    
+                    // Results
+                    resultTypes: {
+                        survivor: {
+                            title: "The Survivor",
+                            message: "You've been through a lot. You survived more than you realize. 2025 was a year of endurance, and that strength will carry into 2026.",
+                            advice: "Focus on healing, take small steps, and don't pressure yourself. Your resilience is your superpower."
+                        },
+                        builder: {
+                            title: "The Builder",
+                            message: "You're building something meaningful. 2025 had its ups and downs, but you're laying a foundation for what's to come.",
+                            advice: "Stay focused, avoid distractions, and keep learning. Consistency will be your key to growth in 2026."
+                        },
+                        focused: {
+                            title: "The Focused One",
+                            message: "You're ready for significant growth. 2025 was a year of clarity, and 2026 can be your breakthrough year.",
+                            advice: "Stay disciplined, lead by example, and keep your faith strong. Your focus will attract opportunities."
+                        }
+                    }
+                },
+                rw: {
+    siteName: "Umwaka Wanjye",
+    titles:"Umwaka Wange",
+    subtitle: "Kwisubiramo 2025 → Icyerekezo 2026",
+    stepNames: ["Kwibuka", "Ibibazo", "Incamake", "Icyifuzo", "Igisubizo", "Sangiza"],
+    begin :"Tangira usubiza" ,  // Step 1
+    welcomeTitle: "Murakaza neza mu rugendo rwo gusubiza amaso muri 2025",
+    welcomeText1: "Iri suzuma riragufasha kwisubiramo ,witekerezeho utegure 2026 neza.",
+    welcomeText2: "Fata umwanya utekereze neza. Nta gisubizo kibi cyangwa cyiza—tanga igisubizo kivuye ku mutima.",
+    readyText: "Witeguye gutangira?",
+  countdownTitle: "Igihe gisigaye ngo tugere muri 2026",
+    already2026: "🎉 Twageze  muri 2026! 🎉",
+
+    // Questions
+    q1: "Uravuga ute ku mwaka wawe wa 2025?",
+    q1o1: "Wari ugoye ariko narawutsinze",
+    q1o2: "Wari usanzwe gusa",
+    q1o3: "Wari mwiza ariko washoboraga kuba mwiza kurushaho",
+    q1o4: "Wahinduye ubuzima bwanjye",
+
+    q2: "Iyo upanga ikintu, akenshi bigenda bite?",
+    q2o1: "Ndakererwa cyane",
+    q2o2: "Ndagerageza ariko nkagarukira hagati",
+    q2o3: "Ngerageza uko nshoboye",
+    q2o4: "Nkomeza kugeza ndangije",
+
+    q3: "Ni iki cyakubangamiraga cyane mu 2025?",
+    q3o1: "Telefoni / imbuga nkoranyambaga",
+    q3o2: "Kubura ubushake",
+    q3o3: "Ubwoba cyangwa gushidikanya",
+    q3o4: "Nta kintu cyandangaje – nari mbyitayeho",
+
+    q4: "Uburyo wari uhagazemo mu by'iyobokamana mu 2025?",
+    q4o1: "Bwari buke",
+    q4o2: "Rimwe na rimwe",
+    q4o3: "Bwagendaga bukura",
+    q4o4: "Byaru bigoye",
+
+    q5: "Ni iki wifuza kurusha ibindi muri 2026?",
+    q5o1: "Amahoro",
+    q5o2: "Gutsinda",
+    q5o3: "Icyerekezo",
+    q5o4: "Iterambere",
+
+    q6: "Witeguye guhinduka muri 2026?",
+    q6o1: "Yego, by’ukuri",
+    q6o2: "Ndagerageza",
+    q6o3: "Sinzi neza",
+    q6o4: "Oya",
+
+    previewTitle: "Incamake y’Isuzuma ryawe rya 2025",
+    previewText: "Dore uko wasubije. Ushobora gusubira inyuma ugahindura ibisubizo cyangwa ugakomeza wandika icyifuzo cyawe.",
+
+    wishTitle: "Icyifuzo cyawe cya 2026",
+    wishText: "Andika icyifuzo cyangwa intego yawe y’umwaka wa 2026.",
+    wishPlaceholder: "Mu 2026, ndifuza...",
+    wishNote: "Iki ni icyifuzo cyawe bwite . Andika ibivuye ku mutima.",
+
+    resultTitle: "Ibisubizo byawe bya 2026",
+
+    shareTitle: "Sangiza Icyifuzo Cyawe",
+    shareText: "Ushobora kubika ibisubizo byawe cyangwa kubisangiza abandi.",
+    shareEmail: "Ohereza kuri Email",
+    shareWhatsApp: "Sangiza kuri WhatsApp",
+    shareTwitter: "Sangiza kuri Twitter",
+    downloadPDF: "Kuramo PDF",
+
+    verse1: "Ibya kera ntimubyibuke , kandi ibyashize mwe kubyitaho.Dore ngiye gukora ikintu gishya",
+    verse2: "Uwiteka azakwigisha inzira ukwiriye kunyuramo.",
+
+    developedBy: "Yakozwe na Hirwa Amani Topray",
+    developerTitle: "Mpirimbanira guteza impinduka nziza",
+    privacy: "Icyitonderwa: Nta makuru yawe abikwa cyangwa yoherezwa. Ibisubizo byose biguma kuri telefoni cyangwa mudasobwa yawe.",
+
+    previous: "Subira inyuma",
+    next: "Komeza",
+
+    resultTypes: {
+        survivor: {
+            title: "Urashinyiriza",
+            message: "Wanyuze mu bihe bikomeye ariko warabyihanganiye. Ufite imbaraga zirenze uko ubitekereza.",
+            advice: "Fata umwanya wiyiteho, ukomeze utere intambwe nto ariko ihamye."
+        },
+        builder: {
+            title: "Urubaka",
+            message: "Uri mu rugendo rwo kwiyubaka. 2025 yakubereye isomo rikomeye.",
+            advice: "Komeza kwiga, wirinde kurangara, kandi ugume ku ntego zawe."
+        },
+        focused: {
+            title: "Ufite intego",
+            message: "Ufite icyerekezo gisobanutse. 2026 ishobora kuba umwaka wawe wo gutsinda.",
+            advice: "Komeza kwitanga, ukomere ku myizerere yawe, kandi ukomeze imbere."
+        }
+    }
+}
+,
+                fr: {
+    siteName: "Mon Année",
+      titles:"Mon Année",
+    subtitle: "Réflexion 2025 → Vision 2026",
+    stepNames: ["Réflexion", "Questions", "Aperçu", "Souhait", "Résultat", "Partager"],
+    begin :"Commencer reflection" , 
+    welcomeTitle: "Bienvenue dans votre parcours de réflexion 2025",
+    welcomeText1: "Cette expérience vous guidera à travers 6 questions importantes pour réfléchir à 2025 et préparer 2026.",
+    welcomeText2: "Prenez un moment pour réfléchir calmement. Il n’y a pas de bonne ou mauvaise réponse.",
+    readyText: "Prêt à commencer ?",
+     countdownTitle: "Temps restant jusqu'à 2026",
+    already2026: "🎉 Déjà en 2026 ! 🎉",
+    q1: "Comment décririez-vous votre année 2025 ?",
+    q1o1: "Difficile mais j’ai tenu bon",
+    q1o2: "Normale, rien de spécial",
+    q1o3: "Bonne mais améliorable",
+    q1o4: "Une année qui a tout changé",
+
+    q2: "Quand vous planifiez quelque chose, que se passe-t-il ?",
+    q2o1: "Je reporte souvent",
+    q2o2: "Je commence puis j’abandonne",
+    q2o3: "Je fais de mon mieux",
+    q2o4: "Je reste constant",
+
+    q3: "Qu’est-ce qui vous a le plus distrait en 2025 ?",
+    q3o1: "Téléphone / réseaux sociaux",
+    q3o2: "Manque de motivation",
+    q3o3: "Peur ou doute",
+    q3o4: "Rien, j’étais concentré",
+
+    q4: "Comment était votre relation avec Dieu en 2025 ?",
+    q4o1: "Faible",
+    q4o2: "Par moments",
+    q4o3: "En croissance",
+    q4o4: "Forte",
+
+    q5: "Que désirez-vous le plus en 2026 ?",
+    q5o1: "La paix",
+    q5o2: "Le succès",
+    q5o3: "Une direction claire",
+    q5o4: "La croissance",
+
+    q6: "Êtes-vous prêt à changer en 2026 ?",
+    q6o1: "Oui, sérieusement",
+    q6o2: "Je veux essayer",
+    q6o3: "Je ne suis pas sûr",
+    q6o4: "Non",
+
+    previewTitle: "Aperçu de votre réflexion 2025",
+    previewText: "Voici un résumé de vos réponses. Vous pouvez modifier ou continuer.",
+
+    wishTitle: "Votre souhait pour 2026",
+    wishText: "Écrivez un souhait ou un objectif personnel pour 2026.",
+    wishPlaceholder: "En 2026, je souhaite...",
+    wishNote: "Ceci est personnel. Écrivez avec le cœur.",
+
+    resultTitle: "Votre résultat pour 2026",
+
+    shareTitle: "Partager votre réflexion",
+    shareText: "Vous pouvez enregistrer ou partager votre réflexion.",
+    shareEmail: "Envoyer par email",
+    shareWhatsApp: "Partager sur WhatsApp",
+    shareTwitter: "Partager sur Twitter",
+    downloadPDF: "Télécharger le PDF",
+
+    verse1: "Ne pensez plus aux événements passés… Voici, je fais une chose nouvelle.",
+    verse2: "Je t’instruirai et te montrerai la voie que tu dois suivre.",
+
+    developedBy: "Développé par Hirwa Amani Topray",
+    developerTitle: "Créateur de réflexion & vision",
+    privacy: "Aucune donnée personnelle n’est collectée. Toutes les réponses restent sur votre appareil.",
+
+    previous: "Précédent",
+    next: "Suivant",
+
+    resultTypes: {
+        survivor: {
+            title: "Le Survivant",
+            message: "Vous avez traversé beaucoup d’épreuves. Votre force intérieure est remarquable.",
+            advice: "Prenez soin de vous et avancez pas à pas."
+        },
+        builder: {
+            title: "Le Bâtisseur",
+            message: "Vous êtes en train de construire quelque chose de solide.",
+            advice: "Restez concentré et continuez à apprendre."
+        },
+        focused: {
+            title: "Le Concentré",
+            message: "Vous êtes prêt pour une grande évolution en 2026.",
+            advice: "Gardez la discipline et la foi."
+        }
+    }}
+            }
+        };
+
+        // DOM Elements
+        const progressFill = document.getElementById('progressFill');
+        const stepElements = document.querySelectorAll('.step');
+        const stepContentElements = document.querySelectorAll('.step-content');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const optionButtons = document.querySelectorAll('.option-btn');
+        const previewContainer = document.getElementById('previewContainer');
+        const wishInput = document.getElementById('wishInput');
+        const resultContent = document.getElementById('resultContent');
+        const languageButtons = document.querySelectorAll('.language-btn');
+
+        // Initialize the application
+        function init() {
+            updateProgressBar();
+            updateStepIndicator();
+            updateNavigationButtons();
+            setupEventListeners();
+            setupLanguageToggle();
+        }
+
+        // Set up event listeners
+        function setupEventListeners() {
+            prevBtn.addEventListener('click', goToPreviousStep);
+            nextBtn.addEventListener('click', goToNextStep);
+            
+            // Option button clicks
+            document.querySelectorAll('.option-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const step = state.currentStep;
+                    const questionIndex = step - 2; // Step 2 is question 1
+                    const value = parseInt(this.getAttribute('data-value'));
+                    
+                    // Store answer
+                    state.answers[questionIndex] = {
+                        question: state.languages[state.language].questions ? state.languages[state.language].questions[questionIndex] : `Question ${questionIndex + 1}`,
+                        answer: this.querySelector('span:last-child').textContent.trim(),
+                        value: value
+                    };
+                    
+                    // Update UI
+                    document.querySelectorAll(`#step${step} .option-btn`).forEach(b => {
+                        b.classList.remove('selected');
+                    });
+                    this.classList.add('selected');
+                    
+                    // Auto-advance after selection (except on last question)
+                    if (step < 7) {
+                        setTimeout(() => {
+                            goToNextStep();
+                        }, 300);
+                    }
+                });
+            });
+            
+            // Wish input
+            wishInput.addEventListener('input', function() {
+                state.wish = this.value;
+            });
+            
+            // Share buttons
+            document.getElementById('shareEmail').addEventListener('click', shareViaEmail);
+            document.getElementById('shareWhatsApp').addEventListener('click', shareViaWhatsApp);
+            document.getElementById('shareTwitter').addEventListener('click', shareViaTwitter);
+            document.getElementById('downloadPDF').addEventListener('click', downloadAsPDF);
+        }
+
+        // Language toggle
+        function setupLanguageToggle() {
+            languageButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Update active button
+                    languageButtons.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Update language
+                    const lang = this.id.replace('lang-', '');
+                    state.language = lang;
+                    
+                    // Reload content based on language
+                    updateContentForLanguage();
+                });
+            });
+        }
+
+        // Update content based on selected language
+        function updateContentForLanguage() {
+            const lang = state.languages[state.language];
+              document.getElementById("page-title").innerText =lang.titles || "My Year";
+
+            // Update title and subtitle
+            document.querySelector('.title').textContent = lang.siteName || "My Year";
+            document.querySelector('.subtitle').textContent = lang.subtitle || "Reflection 2025 → Vision 2026";
+            
+            // Update all elements with data-translate attribute
+            document.querySelectorAll('[data-translate]').forEach(element => {
+                const key = element.getAttribute('data-translate');
+                if (lang[key]) {
+                    if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+                        element.placeholder = lang[key];
+                    } else {
+                        element.textContent = lang[key];
+                    }
+                }
+            });
+            
+            // Update step names
+            document.querySelectorAll('.step span').forEach((span, index) => {
+                if (index < lang.stepNames.length) {
+                    span.textContent = lang.stepNames[index];
+                }
+            });
+            
+            // If we're on the result step, regenerate it
+            if (state.currentStep === 10) {
+                generateResult();
+            }
+            
+            // If we're on the preview step, regenerate it
+            if (state.currentStep === 8) {
+                generatePreview();
+            }
+        }
+
+        // Navigation functions
+        function goToPreviousStep() {
+            if (state.currentStep > 1) {
+                state.currentStep--;
+                updateStepContent();
+                updateProgressBar();
+                updateStepIndicator();
+                updateNavigationButtons();
+                
+                // Special handling for preview step
+                if (state.currentStep === 8) {
+                    generatePreview();
+                }
+                
+                // Special handling for result step
+                if (state.currentStep === 10) {
+                    generateResult();
+                }
+            }
+        }
+        const titles = {
+  en: "My Year",
+  rw: "Umwaka Wanjye",
+  fr: "Mon Année"
+};
+
+
+        function goToNextStep() {
+            // Validate current step before proceeding
+            if (state.currentStep === 1) {
+                // Welcome step, always proceed
+            } else if (state.currentStep >= 2 && state.currentStep <= 7) {
+                // Question steps - check if answered
+                const questionIndex = state.currentStep - 2;
+                if (!state.answers[questionIndex]) {
+                    alert("Please select an answer before proceeding.");
+                    return;
+                }
+            } else if (state.currentStep === 9) {
+                // Wish step - check if wish is entered
+                if (!state.wish.trim()) {
+                    alert("Please write your wish for 2026 before proceeding.");
+                    return;
+                }
+            }
+            
+            if (state.currentStep < state.totalSteps) {
+                state.currentStep++;
+                updateStepContent();
+                updateProgressBar();
+                updateStepIndicator();
+                updateNavigationButtons();
+                
+                // Special handling for preview step
+                if (state.currentStep === 8) {
+                    generatePreview();
+                }
+                
+                // Special handling for result step
+                if (state.currentStep === 10) {
+                    generateResult();
+                }
+            }
+        }
+
+        // Update UI functions
+        function updateProgressBar() {
+            const progressPercentage = ((state.currentStep - 1) / (state.totalSteps - 1)) * 100;
+            progressFill.style.width = `${progressPercentage}%`;
+        }
+
+        function updateStepIndicator() {
+            stepElements.forEach(step => {
+                const stepNumber = parseInt(step.getAttribute('data-step'));
+                if (stepNumber <= state.currentStep) {
+                    step.classList.add('active');
+                } else {
+                    step.classList.remove('active');
+                }
+            });
+        }
+
+        function updateStepContent() {
+            stepContentElements.forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            const currentStepElement = document.getElementById(`step${state.currentStep}`);
+            if (currentStepElement) {
+                currentStepElement.classList.add('active');
+            }
+        }
+
+        function updateNavigationButtons() {
+            // Previous button
+            prevBtn.disabled = state.currentStep === 1;
+            
+            // Next button
+            if (state.currentStep === state.totalSteps) {
+                nextBtn.style.display = 'none';
+                prevBtn.textContent = 'Restart';
+                prevBtn.addEventListener('click', restartJourney, { once: true });
+            } else {
+                nextBtn.style.display = 'flex';
+                
+                // Update next button text based on step
+                if (state.currentStep === state.totalSteps - 1) {
+                    nextBtn.innerHTML = `<span data-translate="finish">Finish</span> <i class="fas fa-arrow-right"></i>`;
+                } else if (state.currentStep === 1) {
+                    nextBtn.innerHTML = `<span data-translate="begin">Begin Reflection</span> <i class="fas fa-arrow-right"></i>`;
+                } else {
+                    nextBtn.innerHTML = `<span data-translate="next">Next</span> <i class="fas fa-arrow-right"></i>`;
+                }
+            }
+            
+            // Update translation for buttons
+            updateContentForLanguage();
+        }
+
+        // Generate preview of answers
+        function generatePreview() {
+            const lang = state.languages[state.language];
+            let previewHTML = '';
+            
+            for (let i = 0; i < 6; i++) {
+                if (state.answers[i]) {
+                    const questionKey = `q${i+1}`;
+                    const questionText = lang[questionKey] || `Question ${i+1}`;
+                    
+                    previewHTML += `
+                        <div class="preview-item">
+                            <div class="preview-question">${i + 1}. ${questionText}</div>
+                            <div class="preview-answer">${state.answers[i].answer}</div>
+                        </div>
+                    `;
+                }
+            }
+            
+            previewContainer.innerHTML = previewHTML;
+        }
+
+        // Calculate result based on answers
+        function calculateResult() {
+            let totalScore = 0;
+            let answerCount = 0;
+            
+            for (let key in state.answers) {
+                totalScore += state.answers[key].value;
+                answerCount++;
+            }
+            
+            if (answerCount === 0) return null;
+            
+            const averageScore = totalScore / answerCount;
+            
+            if (averageScore <= 1.5) {
+                return 'survivor';
+            } else if (averageScore <= 2.5) {
+                return 'builder';
+            } else {
+                return 'focused';
+            }
+        }
+
+        // Generate result content
+        function generateResult() {
+            const resultType = calculateResult();
+            if (!resultType) return;
+            
+            const lang = state.languages[state.language];
+            const result = lang.resultTypes ? lang.resultTypes[resultType] : state.languages.en.resultTypes[resultType];
+            
+            // Determine focus area based on answers
+            let focusArea = "personal growth";
+            if (state.answers[4]) {
+                const focusAnswer = state.answers[4].answer.toLowerCase();
+                if (focusAnswer.includes("peace")) focusArea = "inner peace";
+                else if (focusAnswer.includes("success")) focusArea = "achieving success";
+                else if (focusAnswer.includes("direction")) focusArea = "finding direction";
+                else if (focusAnswer.includes("growth")) focusArea = "personal growth";
+            }
+            
+            let resultHTML = `
+                <div class="result-type">${result ? result.title : ''}</div>
+                <div class="result-message">${result ? result.message : ''}</div>
+                
+                <div class="result-advice">
+                    <strong>Your 2026 Focus:</strong> ${focusArea}<br><br>
+                    <strong>Advice for 2026:</strong> ${result ? result.advice : ''}
+                </div>
+                
+                <div style="margin: 30px 0; padding: 20px; border: 2px solid var(--white); border-radius: 8px;">
+                    <h3 style="margin-bottom: 10px;">Your Wish for 2026:</h3>
+                    <p style="font-style: italic;">"${state.wish}"</p>
+                </div>
+                
+                <div class="bible-verse">
+                    "${lang.verse1 || state.languages.en.verse1}"
+                    <span class="verse-reference">— Isaiah 43:18-19</span>
+                </div>
+                
+                <div class="bible-verse">
+                    "${lang.verse2 || state.languages.en.verse2}"
+                    <span class="verse-reference">— Psalm 32:8</span>
+                </div>
+            `;
+            
+            resultContent.innerHTML = resultHTML;
+            state.resultType = result ? result.title : '';
+        }
+
+        // Share functions
+        function shareViaEmail() {
+            const subject = "My 2025 Reflection & 2026 Vision";
+            const body = `My 2026 Reflection says I am a *${state.resultType}*.\n\nMy wish for 2026: "${state.wish}"\n\nLet's make 2026 better!`;
+            window.location.href = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        }
+
+        function shareViaWhatsApp() {
+            const text = `My 2026 Reflection says I am a *${state.resultType}*. My wish for 2026: "${state.wish}". Let's make 2026 better! Try the reflection journey: ${window.location.href}`;
+            window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+        }
+
+        function shareViaTwitter() {
+            const text = `My 2026 Reflection says I am a *${state.resultType}*. Let's make 2026 better!`;
+            window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(window.location.href)}`, '_blank');
+        }
+
+        function downloadAsPDF() {
+            alert("PDF download would be implemented in a production version. For now, you can take a screenshot or copy your results.");
+        }
+
+        // Restart the journey
+        function restartJourney() {
+            state.currentStep = 1;
+            state.answers = {};
+            state.wish = "";
+            state.resultType = "";
+            wishInput.value = "";
+            
+            // Clear selected options
+            document.querySelectorAll('.option-btn').forEach(btn => {
+                btn.classList.remove('selected');
+            });
+            
+            updateStepContent();
+            updateProgressBar();
+            updateStepIndicator();
+            updateNavigationButtons();
+            
+            // Remove the restart event listener and re-add the original
+            prevBtn.removeEventListener('click', restartJourney);
+            prevBtn.addEventListener('click', goToPreviousStep);
+        }
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', init);
+        // Floating Share Button Functionality
+const floatingShareBtn = document.getElementById('floatingShareBtn');
+const shareModal = document.getElementById('shareModal');
+const closeModal = document.getElementById('closeModal');
+const shareAppLink = document.getElementById('shareAppLink');
+const copyAppLinkBtn = document.getElementById('copyAppLinkBtn');
+const shareAppMessage = document.getElementById('shareAppMessage');
+const copyMessageBtn = document.getElementById('copyMessageBtn');
+const newMessageBtn = document.getElementById('newMessageBtn');
+const platformButtons = document.querySelectorAll('.platform-btn');
+
+// Set current URL
+const appUrl = window.location.href;
+shareAppLink.value = appUrl;
+
+// Share messages
+const shareMessages = [
+    "🌟 Discover 'My Year: Reflection 2025 → Vision 2026' - A beautiful journey of self-reflection and goal setting for the new year. Perfect for anyone looking to gain clarity and purpose!",
+    "🎯 Just found this amazing app that helps reflect on 2025 and plan for 2026! It's insightful, beautifully designed, and completely free. Perfect time to pause and reflect!",
+    "✨ Need clarity for 2026? This reflection tool guides you through meaningful questions about your year and helps set intentions. Highly recommend trying it!",
+    "📅 Ready for the new year? This app helped me reflect on 2025 and create a clear vision for 2026. It's simple, powerful, and completely private - your data stays on your device!",
+    "🌱 Starting 2026 with intention! Found this wonderful reflection tool that combines self-assessment with spiritual guidance. Perfect for meaningful goal setting!",
+    "💫 'My Year' is more than an app - it's a journey of self-discovery. Reflect on your past year, set meaningful goals, and find direction for 2026. Give it a try!",
+    "🙏 Beautiful blend of reflection and vision planning. This app helped me review 2025 with honesty and look forward to 2026 with hope and clear intentions.",
+    "🚀 Launch into 2026 with clarity! This reflection tool asks the right questions to help you understand your year and plan meaningfully for what's ahead."
+];
+
+// Debug: Check if elements exist
+console.log("Floating share button:", floatingShareBtn);
+console.log("Share modal:", shareModal);
+
+// Open modal
+floatingShareBtn.addEventListener('click', (e) => {
+    console.log("Share button clicked!");
+    e.stopPropagation();
+    shareModal.classList.add('active');
+    generateRandomMessage();
+});
+
+// Close modal
+closeModal.addEventListener('click', (e) => {
+    e.stopPropagation();
+    shareModal.classList.remove('active');
+});
+
+// Close modal when clicking outside
+shareModal.addEventListener('click', (e) => {
+    if (e.target === shareModal) {
+        shareModal.classList.remove('active');
+    }
+});
+
+// Copy app link
+copyAppLinkBtn.addEventListener('click', async (e) => {
+    e.stopPropagation();
+    try {
+        await navigator.clipboard.writeText(appUrl);
+        showCopyFeedback(copyAppLinkBtn, 'Copied!');
+    } catch (err) {
+        console.log("Using fallback copy method");
+        // Fallback
+        shareAppLink.select();
+        shareAppLink.setSelectionRange(0, 99999); // For mobile
+        document.execCommand('copy');
+        showCopyFeedback(copyAppLinkBtn, 'Copied!');
+    }
+});
+
+// Copy message
+copyMessageBtn.addEventListener('click', async (e) => {
+    e.stopPropagation();
+    try {
+        await navigator.clipboard.writeText(shareAppMessage.textContent);
+        showCopyFeedback(copyMessageBtn, 'Copied!');
+    } catch (err) {
+        console.log("Using fallback copy method for message");
+        // Fallback
+        const textArea = document.createElement('textarea');
+        textArea.value = shareAppMessage.textContent;
+        textArea.style.position = 'fixed';
+        textArea.style.left = '-999999px';
+        textArea.style.top = '-999999px';
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textArea);
+        showCopyFeedback(copyMessageBtn, 'Copied!');
+    }
+});
+
+// Generate new message
+newMessageBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    generateRandomMessage();
+});
+
+// Generate random share message
+function generateRandomMessage() {
+    const randomIndex = Math.floor(Math.random() * shareMessages.length);
+    shareAppMessage.textContent = shareMessages[randomIndex];
+}
+
+// Show copy feedback
+function showCopyFeedback(button, text) {
+    const originalText = button.innerHTML;
+    button.innerHTML = `<i class="fas fa-check"></i> ${text}`;
+    button.classList.add('copied');
+    
+    setTimeout(() => {
+        button.innerHTML = originalText;
+        button.classList.remove('copied');
+    }, 2000);
+}
+
+// Platform sharing
+platformButtons.forEach(button => {
+    button.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const platform = button.dataset.platform;
+        const message = encodeURIComponent(shareAppMessage.textContent);
+        const url = encodeURIComponent(appUrl);
+        
+        console.log(`Sharing to ${platform}`);
+        
+        switch(platform) {
+            case 'facebook':
+                window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}&quote=${message}`, '_blank', 'width=600,height=400');
+                break;
+            case 'twitter':
+                window.open(`https://twitter.com/intent/tweet?text=${message}&url=${url}`, '_blank', 'width=600,height=400');
+                break;
+            case 'whatsapp':
+                window.open(`https://wa.me/?text=${message}%20${url}`, '_blank', 'width=600,height=400');
+                break;
+            case 'linkedin':
+                window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${url}`, '_blank', 'width=600,height=400');
+                break;
+            case 'telegram':
+                window.open(`https://t.me/share/url?url=${url}&text=${message}`, '_blank', 'width=600,height=400');
+                break;
+            case 'email':
+                window.open(`mailto:?subject=Check%20out%20this%20Reflection%20App&body=${message}%0A%0A${url}`, '_blank');
+                break;
+        }
+        
+        // Close modal after sharing (optional)
+        setTimeout(() => {
+            shareModal.classList.remove('active');
+        }, 500);
+    });
+});
+
+// Generate initial message
+generateRandomMessage();
+
+// Add keyboard support
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && shareModal.classList.contains('active')) {
+        shareModal.classList.remove('active');
+    }
+});
+
+// Prevent clicks inside modal from closing it
+document.querySelector('.modal-content').addEventListener('click', (e) => {
+    e.stopPropagation();
+});
+
+console.log("Share functionality loaded successfully!");
+    </script>
+   
+<button class="floating-share-btn" id="floatingShareBtn" title="Share this app">
+    <i class="fas fa-share-alt"></i>
+</button>
+
+<!-- Share Modal -->
+<div class="share-modal" id="shareModal">
+    <div class="modal-content">
+        <button class="close-modal" id="closeModal">&times;</button>
+        <h2 class="modal-title">Share This App</h2>
+    
+        <div class="share-actions">
+            <!-- Share Message -->
+            <div class="share-message-box">
+                <p class="share-message-text" id="shareAppMessage">
+                    🌟 Discover "My Year: Reflection 2025 → Vision 2026" - A beautiful journey of self-reflection and goal setting for the new year. Perfect for anyone looking to gain clarity and purpose!
+                </p>
+                <div class="message-actions">
+                    <button class="message-btn" id="copyMessageBtn">Copy Message</button>
+                    <button class="message-btn" id="newMessageBtn">New Message</button>
+                </div>
+            </div>
+            
+            <!-- Share Link -->
+            <div class="share-link-box">
+                <input type="text" class="share-link-input" id="shareAppLink" value="" readonly>
+                <button class="share-copy-btn" id="copyAppLinkBtn">Copy Link</button>
+            </div>
+            
+            <!-- Share Platforms -->
+            <div class="share-platforms">
+                <button class="platform-btn facebook" data-platform="facebook">
+                    <span class="platform-icon"><i class="fab fa-facebook-f"></i></span>
+                    <span class="platform-name">Facebook</span>
+                </button>
+                
+                <button class="platform-btn twitter" data-platform="twitter">
+                    <span class="platform-icon"><i class="fab fa-twitter"></i></span>
+                    <span class="platform-name">Twitter</span>
+                </button>
+                
+                <button class="platform-btn whatsapp" data-platform="whatsapp">
+                    <span class="platform-icon"><i class="fab fa-whatsapp"></i></span>
+                    <span class="platform-name">WhatsApp</span>
+                </button>
+                
+                <button class="platform-btn linkedin" data-platform="linkedin">
+                    <span class="platform-icon"><i class="fab fa-linkedin-in"></i></span>
+                    <span class="platform-name">LinkedIn</span>
+                </button>
+                
+                <button class="platform-btn telegram" data-platform="telegram">
+                    <span class="platform-icon"><i class="fab fa-telegram-plane"></i></span>
+                    <span class="platform-name">Telegram</span>
+                </button>
+                
+                <button class="platform-btn email" data-platform="email">
+                    <span class="platform-icon"><i class="fas fa-envelope"></i></span>
+                    <span class="platform-name">Email</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
